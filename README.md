@@ -15,6 +15,28 @@ early, or when nobody knows which checks make a batch mergeable.
 This protocol makes the coordination contract explicit before agents start
 working.
 
+## Why It Still Matters
+
+Modern coding tools increasingly include their own orchestration: Codex
+`/goal`, Claude Code Dynamic Workflows, subagents, agent teams, background
+workers, and worktree isolation. Those features help decide what work runs and
+where it runs.
+
+They do not remove the need for an explicit ownership contract.
+
+Whether a batch is driven by Codex, Claude Code, or another agentic coding
+tool, the same questions still matter:
+
+- Which agent owns this file?
+- Which files are integration-only?
+- Is this worker allowed to make this edit?
+- Did the returned diff violate scope?
+- What validation makes the batch mergeable?
+
+Agent Boundary Protocol is the governance layer around multi-agent coding work:
+portable ownership manifests, leader-only integration surfaces, diff checks,
+and merge gates that can sit beside whatever orchestrator you already use.
+
 ## Core Rules
 
 - Every active batch has one declared ownership manifest.
