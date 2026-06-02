@@ -52,7 +52,7 @@ and merge gates that can sit beside whatever orchestrator you already use.
 - `protocol.md`: the protocol and operating model
 - `schema/ownership.schema.json`: machine-readable manifest schema
 - `examples/`: generic ownership manifests
-- `templates/`: reusable batch, handoff, review, and merge-gate templates
+- `workflow-templates/`: reusable batch, handoff, review, and merge-gate forms
 - `tools/agent_boundary.py`: dependency-free checker for manifests and diffs
 - `skills/agent-boundary/`: installable skill package for applying the protocol
   inside agentic coding tools
@@ -133,6 +133,10 @@ an agent can load on demand. It includes:
 
 Install or copy that folder into a compatible skill directory, then ask the
 agent to use the `agent-boundary` skill before parallel coding work.
+
+The top-level `examples/` directory contains concrete ownership manifests. The
+top-level `workflow-templates/` directory contains blank coordination forms for
+batch plans, worker handoffs, reviewer reports, and merge gates.
 
 ## Status
 
