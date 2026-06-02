@@ -1,0 +1,39 @@
+{
+  "batch": "web-app-ui-and-api",
+  "leader": "lead",
+  "leader_only": [
+    "package.json",
+    "src/main.tsx",
+    "README.md"
+  ],
+  "owners": {
+    "dev-ui": {
+      "owns": [
+        "src/components/**",
+        "src/styles/**",
+        "tests/ui/**"
+      ],
+      "validation": [
+        "npm test -- tests/ui"
+      ]
+    },
+    "dev-api": {
+      "owns": [
+        "src/api/**",
+        "tests/api/**"
+      ],
+      "validation": [
+        "npm test -- tests/api"
+      ]
+    }
+  },
+  "merge_gate": {
+    "reviewers": 1,
+    "tester": true,
+    "validation": [
+      "npm test",
+      "npm run build"
+    ]
+  }
+}
+

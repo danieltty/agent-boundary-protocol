@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/agent-boundary-protocol/ownership.schema.json",
+  "title": "Agent Boundary Ownership Manifest",
+  "type": "object",
+  "required": ["batch", "leader", "leader_only", "owners", "merge_gate"],
+  "additionalProperties": false,
+  "properties": {
+    "batch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "leader": {
+      "type": "string",
+      "minLength": 1
+    },
+    "leader_only": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": []
+    },
+    "owners": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["owns"],
+        "additionalProperties": false,
+        "properties": {
+          "owns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "validation": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "default": []
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "merge_gate": {
+      "type": "object",
+      "required": ["reviewers", "tester"],
+      "additionalProperties": true,
+      "properties": {
+        "reviewers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tester": {
+          "type": "boolean"
+        },
+        "validation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
+
