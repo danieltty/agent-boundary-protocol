@@ -1,0 +1,9 @@
+interface:
+  display_name: "Agent Boundary"
+  short_description: "Coordinate multi-agent file ownership"
+  brand_color: "#2563EB"
+  default_prompt: "Use $agent-boundary to split this coding work into safe ownership scopes before running parallel agents."
+
+policy:
+  allow_implicit_invocation: true
+

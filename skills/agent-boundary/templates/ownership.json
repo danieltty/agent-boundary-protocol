@@ -1,0 +1,36 @@
+{
+  "batch": "example-batch",
+  "leader": "lead",
+  "leader_only": [
+    "src/main.py",
+    "README.md"
+  ],
+  "owners": {
+    "dev-api": {
+      "owns": [
+        "src/api/**",
+        "tests/test_api.py"
+      ],
+      "validation": [
+        "pytest tests/test_api.py"
+      ]
+    },
+    "dev-storage": {
+      "owns": [
+        "src/storage/**",
+        "tests/test_storage.py"
+      ],
+      "validation": [
+        "pytest tests/test_storage.py"
+      ]
+    }
+  },
+  "merge_gate": {
+    "reviewers": 1,
+    "tester": true,
+    "validation": [
+      "pytest"
+    ]
+  }
+}
+

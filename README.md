@@ -32,6 +32,8 @@ working.
 - `examples/`: generic ownership manifests
 - `templates/`: reusable batch, handoff, review, and merge-gate templates
 - `tools/agent_boundary.py`: dependency-free checker for manifests and diffs
+- `skills/agent-boundary/`: installable skill package for applying the protocol
+  inside agentic coding tools
 
 ## Quick Start
 
@@ -97,8 +99,20 @@ python tools/agent_boundary.py diff \
 6. The leader integrates leader-only surfaces.
 7. Reviewers and tester clear the merge gate.
 
+## Skill Package
+
+The `skills/agent-boundary/` folder distills the protocol into a compact skill
+an agent can load on demand. It includes:
+
+- `SKILL.md`: procedural instructions for parallel coding ownership
+- `scripts/agent_boundary.py`: bundled checker
+- `templates/ownership.json`: starter manifest
+- `references/`: compact manifest and Claude Code integration notes
+
+Install or copy that folder into a compatible skill directory, then ask the
+agent to use the `agent-boundary` skill before parallel coding work.
+
 ## Status
 
 This is an initial protocol and checker. It is intentionally small: it does not
 try to orchestrate agents, create worktrees, or replace code review.
-
