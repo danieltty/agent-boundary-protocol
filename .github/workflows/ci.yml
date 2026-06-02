@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests
+
+      - name: Check example manifests
+        run: |
+          python tools/agent_boundary.py check --manifest examples/python-service/ownership.json
+          python tools/agent_boundary.py check --manifest examples/web-app/ownership.json
+          python skills/agent-boundary/scripts/agent_boundary.py check --manifest skills/agent-boundary/templates/ownership.json
+
+      - name: Compile Python files
+        run: python -m compileall tools tests skills/agent-boundary/scripts
+
